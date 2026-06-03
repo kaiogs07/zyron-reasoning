@@ -276,8 +276,14 @@ your-project/
 │   ├── review.md          # Quality checklist
 │   └── decisions.md       # Technical decision log
 │
-└── .claude/               # (or .cursor/rules/, .windsurf/rules/, .agent/)
-    └── zyron-reasoning.md # Adapter — tells the model to read .zyron/
+├── AGENTS.md              # Codex target instructions
+├── CLAUDE.md              # Claude Code target instructions
+├── .cursor/rules/         # Optional Cursor target
+│   └── zyron-reasoning.mdc
+├── .windsurf/rules/       # Optional Windsurf target
+│   └── zyron-reasoning.md
+└── .agent/                # Optional Antigravity target
+    └── zyron-reasoning.md
 ```
 
 ---

@@ -6,6 +6,10 @@ All notable changes to zyron-reasoning are documented here.
 
 - No unreleased changes.
 
+## 1.0.5
+
+- Fixed README project structure to show Codex `AGENTS.md` and Claude Code `CLAUDE.md` target files.
+
 ## 1.0.4
 
 - Added first-class CLI targets for Codex (`AGENTS.md`) and Claude Code (`CLAUDE.md`).
