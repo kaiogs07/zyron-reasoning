@@ -12,11 +12,17 @@
 [![stars](https://img.shields.io/github/stars/kaiogs07/zyron-reasoning?style=flat-square&color=black)](https://github.com/kaiogs07/zyron-reasoning/stargazers)
 [![zero dependencies](https://img.shields.io/badge/dependencies-zero-black?style=flat-square)](./package.json)
 [![node](https://img.shields.io/badge/node-%3E%3D18-black?style=flat-square)](./package.json)
+[![tests](https://img.shields.io/badge/tests-node%20assert-black?style=flat-square)](./tests/install.test.js)
 
 <br/>
 
 ```bash
 npx zyron-reasoning
+```
+
+```bash
+# Non-interactive install for CI, docs, demos, and repeatable setup
+npx zyron-reasoning --all --lang en
 ```
 
 </div>
@@ -42,6 +48,22 @@ The model reads them, runs through a 5-gate protocol, and only then writes code.
 The result: less noise, smaller diffs, fewer regressions, and an assistant that actually remembers your decisions.
 
 > **It's invisible.** You don't invoke it. You don't mention it. It just works.
+
+---
+
+## Why open-source maintainers use it
+
+Maintainers spend a lot of time stopping preventable mistakes before they reach a pull request: broad diffs, duplicate dependencies, forgotten project decisions, missing regression checks, and AI-generated code that ignores local conventions.
+
+zyron-reasoning is built for that maintenance burden. It gives coding assistants a project-level reasoning contract that is:
+
+- **Reviewable** — every rule is plain markdown in the repository.
+- **Portable** — works across Claude Code, Cursor, Windsurf, and Antigravity.
+- **Repeatable** — the same gates run before every task.
+- **Low-risk** — zero runtime dependencies and no network calls.
+- **Contribution-friendly** — PRs must explain the problem, minimal solution, blast radius, existing coverage, and done criteria.
+
+For open-source projects, the goal is not to replace maintainers. It is to make AI-assisted contributors submit smaller, more understandable changes that are easier to review.
 
 ---
 
@@ -138,6 +160,25 @@ level: beginner    # patient explanations, step-by-step
 Your stack, your rules, your hard constraints. One fill-in per project.
 
 **Done.** The reasoning layers activate automatically on every generation.
+
+---
+
+## CLI options
+
+```bash
+npx zyron-reasoning --help
+npx zyron-reasoning --all --lang en
+npx zyron-reasoning --ide cursor --lang pt-br
+npx zyron-reasoning --ide claude,cursor --force --lang en
+```
+
+| Option | Purpose |
+|--------|---------|
+| `--all` | Install adapters for every supported IDE. |
+| `--ide <name[,name]>` | Install selected adapters only: `claude`, `cursor`, `windsurf`, `antigravity`. |
+| `--lang <code>` | Skip the language prompt: `en`, `pt-br`, `es`. |
+| `--force` | Overwrite existing `.zyron` files and adapters. |
+| `--list-ides` | Print supported adapters and target paths. |
 
 ---
 
@@ -238,6 +279,18 @@ your-project/
 - **Thin adapters** — all logic lives in `.zyron/`. Adapters are just triggers.
 - **Invisible to the user** — the model never mentions the framework unless asked.
 - **Multi-language** — installer supports English, Português (BR), and Español.
+
+---
+
+## Maintenance status
+
+zyron-reasoning is maintained as a small, focused open-source package. The maintainer workflow is intentionally simple:
+
+- install behavior is covered by `npm test`
+- package contents are checked with `npm run pack:check`
+- releases are documented in [CHANGELOG.md](./CHANGELOG.md)
+- security reports follow [SECURITY.md](./SECURITY.md)
+- proposed changes use the 5-gate format in [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ---
 

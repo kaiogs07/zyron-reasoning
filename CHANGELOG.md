@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to zyron-reasoning are documented here.
+
+## Unreleased
+
+- Added non-interactive CLI flags: `--lang`, `--ide`, `--list-ides`, `--help`, and `--version`.
+- Added zero-dependency install tests using Node.js `assert`.
+- Added open-source maintenance docs: changelog, security policy, issue templates, and pull request template.
+- Clarified README sections for maintainers, CLI usage, and package validation.
+
+## 1.0.3
+
+- Rewrote the README with a clearer visual structure, 5-gate diagram, and anti-pattern table.
+
+## 1.0.2
+
+- Added mandatory first-action instructions to adapters.
+- Added `.zyron/README.md`.
+
+## 1.0.1
+
+- Added IDE adapters for Claude Code, Cursor, Windsurf, and Antigravity.
+- Fixed Cursor adapter extension.
+
+## 1.0.0
+
+- Initial public release.

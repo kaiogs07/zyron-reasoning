@@ -34,6 +34,7 @@ Index of every file in the zyron-reasoning repository.
 |------|---------|
 | `tools/install.js` | CLI installer. Detects IDE, copies `.zyron/` + adapter. Run via `npx zyron-reasoning`. |
 | `package.json` | npm package config. Zero dependencies. Enables `npx` execution. |
+| `tests/install.test.js` | Zero-dependency install tests for CLI help, full install, selected IDE install, and non-interactive failure mode. |
 
 ---
 
@@ -44,5 +45,19 @@ Index of every file in the zyron-reasoning repository.
 | `README.md` | Project overview, install instructions, philosophy, quick start. |
 | `CONTRIBUTING.md` | Guidelines for proposing layers, adapters, and improvements. |
 | `CATALOG.md` | This file. Index of all files and their purpose. |
+| `CHANGELOG.md` | Release history and unreleased maintenance notes. |
+| `SECURITY.md` | Security reporting policy and package security scope. |
 | `LICENSE` | MIT license. |
 | `.gitignore` | Git ignore rules (node_modules, OS files, logs). |
+| `.gitattributes` | Normalizes line endings for cleaner cross-platform diffs. |
+
+---
+
+## GitHub workflow files
+
+| File | Purpose |
+|------|---------|
+| `.github/ISSUE_TEMPLATE/bug_report.md` | Structured bug reports with reproduction and blast radius. |
+| `.github/ISSUE_TEMPLATE/feature_request.md` | Feature proposals using the 5-gate protocol. |
+| `.github/PULL_REQUEST_TEMPLATE.md` | PR template requiring 5-gate answers, changes, and testing. |
+| `.github/workflows/ci.yml` | GitHub Actions workflow for Node 18, 20, and 22 install tests plus npm package dry-run. |

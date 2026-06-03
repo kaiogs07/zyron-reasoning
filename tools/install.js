@@ -4,6 +4,8 @@ const fs = require("fs");
 const path = require("path");
 const readline = require("readline");
 
+const VERSION = require("../package.json").version;
+
 // ---------------------------------------------------------------------------
 // IDE definitions
 // ---------------------------------------------------------------------------
@@ -48,6 +50,14 @@ const LANGUAGES = [
   { code: "pt-br", label: "Português (BR)" },
   { code: "es", label: "Español" },
 ];
+
+const IDE_ALIASES = {
+  claude: "Claude Code",
+  "claude-code": "Claude Code",
+  cursor: "Cursor",
+  windsurf: "Windsurf",
+  antigravity: "Antigravity",
+};
 
 const I18N = {
   en: {
@@ -139,8 +149,143 @@ function detectIDEs() {
   );
 }
 
+function printHelp() {
+  console.log(`
+zyron-reasoning ${VERSION}
+
+Install the zyron-reasoning cognitive governance layer into an AI coding project.
+
+Usage:
+  npx zyron-reasoning [options]
+
+Options:
+  --all                 Install adapters for every supported IDE
+  --ide <name[,name]>   Install only selected IDE adapters
+                        Values: claude, cursor, windsurf, antigravity
+  --lang <code>         Skip language prompt
+                        Values: en, pt-br, es
+  --force               Overwrite existing .zyron files and adapters
+  --list-ides           Print supported IDE adapter names
+  --version             Print the package version
+  --help                Print this help
+
+Examples:
+  npx zyron-reasoning --all --lang en
+  npx zyron-reasoning --ide cursor --lang pt-br
+  npx zyron-reasoning --ide claude,cursor --force --lang en
+`);
+}
+
+function printSupportedIDEs() {
+  IDES.forEach((ide) => {
+    const adapterPath = path.join(ide.rulesDir, ide.targetFileName).replace(/\\/g, "/");
+    console.log(`${ide.name}: ${adapterPath}`);
+  });
+}
+
+function readOptionValue(args, index, optionName) {
+  const value = args[index + 1];
+  if (!value || value.startsWith("--")) {
+    console.error(`Missing value for ${optionName}.`);
+    process.exit(1);
+  }
+  return value;
+}
+
+function parseArgs(args) {
+  const parsed = {
+    installAll: false,
+    force: false,
+    lang: null,
+    ideNames: [],
+  };
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+
+    if (arg === "--help" || arg === "-h") {
+      printHelp();
+      process.exit(0);
+    }
+
+    if (arg === "--version" || arg === "-v") {
+      console.log(VERSION);
+      process.exit(0);
+    }
+
+    if (arg === "--list-ides") {
+      printSupportedIDEs();
+      process.exit(0);
+    }
+
+    if (arg === "--all") {
+      parsed.installAll = true;
+      continue;
+    }
+
+    if (arg === "--force") {
+      parsed.force = true;
+      continue;
+    }
+
+    if (arg === "--lang") {
+      parsed.lang = readOptionValue(args, i, "--lang").toLowerCase();
+      i++;
+      continue;
+    }
+
+    if (arg === "--ide") {
+      const value = readOptionValue(args, i, "--ide");
+      parsed.ideNames.push(...value.split(",").map((name) => name.trim()).filter(Boolean));
+      i++;
+      continue;
+    }
+
+    console.error(`Unknown option: ${arg}`);
+    console.error("Run `npx zyron-reasoning --help` for usage.");
+    process.exit(1);
+  }
+
+  if (parsed.installAll && parsed.ideNames.length > 0) {
+    console.error("Use either --all or --ide, not both.");
+    process.exit(1);
+  }
+
+  if (parsed.lang && !LANGUAGES.some((lang) => lang.code === parsed.lang)) {
+    console.error(`Unsupported language: ${parsed.lang}`);
+    console.error(`Supported languages: ${LANGUAGES.map((lang) => lang.code).join(", ")}`);
+    process.exit(1);
+  }
+
+  return parsed;
+}
+
+function resolveSelectedIDEs(ideNames) {
+  const selected = [];
+
+  for (const rawName of ideNames) {
+    const key = rawName.toLowerCase();
+    const canonicalName = IDE_ALIASES[key];
+    if (!canonicalName) {
+      console.error(`Unsupported IDE: ${rawName}`);
+      console.error(`Supported IDEs: ${Object.keys(IDE_ALIASES).join(", ")}`);
+      process.exit(1);
+    }
+
+    const ide = IDES.find((candidate) => candidate.name === canonicalName);
+    if (!selected.some((candidate) => candidate.name === ide.name)) {
+      selected.push(ide);
+    }
+  }
+
+  return selected;
+}
+
 function installZyronFiles(force) {
   const zyronDest = path.join(projectDir, ".zyron");
+  if (!fs.existsSync(zyronSourceDir)) {
+    throw new Error(`Core .zyron files were not found at ${zyronSourceDir}`);
+  }
   copyDirSync(zyronSourceDir, zyronDest, force);
 }
 
@@ -190,7 +335,15 @@ function prompt(question) {
   });
 }
 
-async function selectLanguage() {
+async function selectLanguage(preselectedLang) {
+  if (preselectedLang) {
+    return preselectedLang;
+  }
+
+  if (!process.stdin.isTTY) {
+    return "en";
+  }
+
   console.log("\nSelect your language:");
   LANGUAGES.forEach((lang, i) => {
     console.log(`  ${i + 1}. ${lang.label}`);
@@ -233,18 +386,24 @@ function printPostInstallBlock(lang) {
 // ---------------------------------------------------------------------------
 
 async function main() {
-  const args = process.argv.slice(2);
-  const installAll = args.includes("--all");
-  const force = args.includes("--force");
+  const options = parseArgs(process.argv.slice(2));
 
   let targetIDEs = [];
 
-  if (installAll) {
+  if (options.installAll) {
     targetIDEs = IDES;
+  } else if (options.ideNames.length > 0) {
+    targetIDEs = resolveSelectedIDEs(options.ideNames);
   } else {
     targetIDEs = detectIDEs();
 
     if (targetIDEs.length === 0) {
+      if (!process.stdin.isTTY) {
+        console.error("No IDE detected in this project.");
+        console.error("Run with --all or --ide <name> for non-interactive installs.");
+        process.exit(1);
+      }
+
       console.log("\nNo IDE detected in this project.");
       console.log("Available IDEs:\n");
       IDES.forEach((ide, i) => {
@@ -270,17 +429,17 @@ async function main() {
   }
 
   // Language selection
-  const lang = await selectLanguage();
+  const lang = await selectLanguage(options.lang);
   const strings = I18N[lang];
 
   // Copy .zyron/ files once
-  installZyronFiles(force);
+  installZyronFiles(options.force);
 
   // Copy adapter for each target IDE
   let failures = 0;
   for (const ide of targetIDEs) {
     try {
-      const ok = installAdapterForIDE(ide, force);
+      const ok = installAdapterForIDE(ide, options.force);
       if (!ok) failures++;
     } catch (err) {
       console.error(`  ✗ ${ide.name}: ${err.message}`);
