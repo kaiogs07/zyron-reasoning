@@ -1,14 +1,20 @@
 {
   "name": "zyron-reasoning",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A cognitive governance layer for AI coding assistants. Changes how the model thinks before generating — not just what it does.",
   "bin": {
     "zyron-reasoning": "tools/install.js"
   },
+  "scripts": {
+    "test": "node tests/install.test.js",
+    "pack:check": "npm pack --dry-run"
+  },
   "files": [
     "tools/",
     "templates/",
-    ".zyron/"
+    ".zyron/",
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "keywords": [
     "ai",
@@ -30,6 +36,9 @@
   "homepage": "https://github.com/kaiogs07/zyron-reasoning",
   "bugs": {
     "url": "https://github.com/kaiogs07/zyron-reasoning/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "engines": {
     "node": ">=18.0.0"

@@ -17,14 +17,15 @@ Index of every file in the zyron-reasoning repository.
 
 ---
 
-## IDE Adapters (`templates/`)
+## Target adapters (`templates/`)
 
-| File | Target IDE | Installed to | Purpose |
-|------|-----------|-------------|---------|
-| `claude.md` | Claude Code | `.claude/zyron-reasoning.md` | Entry point: tells model to read `.zyron/` files |
-| `cursor.md` | Cursor | `.cursor/rules/zyron-reasoning.mdc` | Entry point: tells model to read `.zyron/` files |
-| `windsurf.md` | Windsurf | `.windsurf/rules/zyron-reasoning.md` | Entry point: tells model to read `.zyron/` files |
-| `antigravity.md` | Antigravity | `.agent/zyron-reasoning.md` | Entry point: tells model to read `.zyron/` files |
+| File | Target | Installed to | Purpose |
+|------|--------|--------------|---------|
+| `codex.md` | Codex | `AGENTS.md` | Root project instructions for Codex CLI/app. |
+| `claude.md` | Claude Code | `CLAUDE.md` | Root project memory for Claude Code. |
+| `cursor.md` | Cursor | `.cursor/rules/zyron-reasoning.mdc` | Always-on Cursor rule. |
+| `windsurf.md` | Windsurf | `.windsurf/rules/zyron-reasoning.md` | Always-on Windsurf rule. |
+| `antigravity.md` | Antigravity | `.agent/zyron-reasoning.md` | Agent instruction file. |
 
 ---
 
@@ -32,8 +33,9 @@ Index of every file in the zyron-reasoning repository.
 
 | File | Purpose |
 |------|---------|
-| `tools/install.js` | CLI installer. Detects IDE, copies `.zyron/` + adapter. Run via `npx zyron-reasoning`. |
+| `tools/install.js` | CLI installer. Installs `.zyron/` plus selected CLI/IDE target files. Run via `npx zyron-reasoning`. |
 | `package.json` | npm package config. Zero dependencies. Enables `npx` execution. |
+| `tests/install.test.js` | Zero-dependency install tests for CLI help, full install, selected CLI/IDE install, and non-interactive failure mode. |
 
 ---
 
@@ -44,5 +46,19 @@ Index of every file in the zyron-reasoning repository.
 | `README.md` | Project overview, install instructions, philosophy, quick start. |
 | `CONTRIBUTING.md` | Guidelines for proposing layers, adapters, and improvements. |
 | `CATALOG.md` | This file. Index of all files and their purpose. |
+| `CHANGELOG.md` | Release history and unreleased maintenance notes. |
+| `SECURITY.md` | Security reporting policy and package security scope. |
 | `LICENSE` | MIT license. |
 | `.gitignore` | Git ignore rules (node_modules, OS files, logs). |
+| `.gitattributes` | Normalizes line endings for cleaner cross-platform diffs. |
+
+---
+
+## GitHub workflow files
+
+| File | Purpose |
+|------|---------|
+| `.github/ISSUE_TEMPLATE/bug_report.md` | Structured bug reports with reproduction and blast radius. |
+| `.github/ISSUE_TEMPLATE/feature_request.md` | Feature proposals using the 5-gate protocol. |
+| `.github/PULL_REQUEST_TEMPLATE.md` | PR template requiring 5-gate answers, changes, and testing. |
+| `.github/workflows/ci.yml` | GitHub Actions workflow for Node 18, 20, and 22 install tests plus npm package dry-run. |
