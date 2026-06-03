@@ -4,6 +4,8 @@ All notable changes to zyron-reasoning are documented here.
 
 ## Unreleased
 
+- Added first-class CLI targets for Codex (`AGENTS.md`) and Claude Code (`CLAUDE.md`).
+- Added `--target` and `--cli` installer flags while keeping `--ide` for editor-specific rules.
 - Added non-interactive CLI flags: `--lang`, `--ide`, `--list-ides`, `--help`, and `--version`.
 - Added zero-dependency install tests using Node.js `assert`.
 - Added open-source maintenance docs: changelog, security policy, issue templates, and pull request template.

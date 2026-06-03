@@ -17,14 +17,15 @@ Index of every file in the zyron-reasoning repository.
 
 ---
 
-## IDE Adapters (`templates/`)
+## Target adapters (`templates/`)
 
-| File | Target IDE | Installed to | Purpose |
-|------|-----------|-------------|---------|
-| `claude.md` | Claude Code | `.claude/zyron-reasoning.md` | Entry point: tells model to read `.zyron/` files |
-| `cursor.md` | Cursor | `.cursor/rules/zyron-reasoning.mdc` | Entry point: tells model to read `.zyron/` files |
-| `windsurf.md` | Windsurf | `.windsurf/rules/zyron-reasoning.md` | Entry point: tells model to read `.zyron/` files |
-| `antigravity.md` | Antigravity | `.agent/zyron-reasoning.md` | Entry point: tells model to read `.zyron/` files |
+| File | Target | Installed to | Purpose |
+|------|--------|--------------|---------|
+| `codex.md` | Codex | `AGENTS.md` | Root project instructions for Codex CLI/app. |
+| `claude.md` | Claude Code | `CLAUDE.md` | Root project memory for Claude Code. |
+| `cursor.md` | Cursor | `.cursor/rules/zyron-reasoning.mdc` | Always-on Cursor rule. |
+| `windsurf.md` | Windsurf | `.windsurf/rules/zyron-reasoning.md` | Always-on Windsurf rule. |
+| `antigravity.md` | Antigravity | `.agent/zyron-reasoning.md` | Agent instruction file. |
 
 ---
 
@@ -32,9 +33,9 @@ Index of every file in the zyron-reasoning repository.
 
 | File | Purpose |
 |------|---------|
-| `tools/install.js` | CLI installer. Detects IDE, copies `.zyron/` + adapter. Run via `npx zyron-reasoning`. |
+| `tools/install.js` | CLI installer. Installs `.zyron/` plus selected CLI/IDE target files. Run via `npx zyron-reasoning`. |
 | `package.json` | npm package config. Zero dependencies. Enables `npx` execution. |
-| `tests/install.test.js` | Zero-dependency install tests for CLI help, full install, selected IDE install, and non-interactive failure mode. |
+| `tests/install.test.js` | Zero-dependency install tests for CLI help, full install, selected CLI/IDE install, and non-interactive failure mode. |
 
 ---
 

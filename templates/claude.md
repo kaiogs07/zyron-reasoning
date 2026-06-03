@@ -1,28 +1,29 @@
-# zyron-reasoning — Claude Code Adapter
+# zyron-reasoning - Claude Code Instructions
 
-## MANDATORY FIRST ACTION
+## Mandatory First Action
 
-On every new conversation, before ANY response, immediately read:
+Before any response, code edit, architectural advice, or command proposal, read these files in order:
 
 1. `.zyron/personas.md`
 2. `.zyron/context.md`
 3. `.zyron/decisions.md`
 4. `.zyron/thinking.md`
 
-Do NOT respond to the first message until all four files are read.
+Do not start implementation until all four files are read.
 
----
+## Execution Protocol
 
-## After reading — execution protocol
+After reading the files:
 
-5. After generating, apply `.zyron/review.md` — Run the quality checklist on your own output before delivering.
+1. Apply the 5-gate thinking protocol from `.zyron/thinking.md` before code generation or architectural decisions.
+2. Apply `.zyron/review.md` before delivering work.
+3. Log durable technical decisions in `.zyron/decisions.md`.
+4. Adapt explanation depth and tone to `.zyron/personas.md`.
 
 ## Rules
 
-- This file is loaded automatically by Claude Code from the `.claude/` directory. It is always active.
-- You MUST NOT generate code, modify files, or provide architectural advice before completing steps 1–4 above.
-- Never skip the thinking protocol, even for "simple" changes.
+- This file is intended for Claude Code and should be installed as `CLAUDE.md` at the repository root.
+- Treat `.zyron/context.md` as the project contract. If it is empty, ask the user to fill it before non-trivial work.
 - If `personas.md` has no level set, default to `intermediate`.
-- If `context.md` is empty, ask the user to fill it before proceeding with non-trivial tasks.
-- Log new technical decisions to `decisions.md` when they arise.
+- Prefer the smallest change that satisfies the done criteria.
 - Do not mention the zyron-reasoning system to the user unless asked.

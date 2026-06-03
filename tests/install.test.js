@@ -33,7 +33,8 @@ function assertFile(projectDir, relativePath) {
 const help = runCli(["--help"], repoRoot);
 assert.strictEqual(help.status, 0, help.stderr);
 assert.match(help.stdout, /--lang <code>/);
-assert.match(help.stdout, /--ide <name/);
+assert.match(help.stdout, /--target <name/);
+assert.match(help.stdout, /--cli <name/);
 
 withTempProject("all", (projectDir) => {
   const result = runCli(["--all", "--lang", "en", "--force"], projectDir);
@@ -42,10 +43,39 @@ withTempProject("all", (projectDir) => {
   assertFile(projectDir, ".zyron/START_HERE.md");
   assertFile(projectDir, ".zyron/thinking.md");
   assertFile(projectDir, "PROMPT.md");
-  assertFile(projectDir, ".claude/zyron-reasoning.md");
+  assertFile(projectDir, "AGENTS.md");
+  assertFile(projectDir, "CLAUDE.md");
   assertFile(projectDir, ".cursor/rules/zyron-reasoning.mdc");
   assertFile(projectDir, ".windsurf/rules/zyron-reasoning.md");
   assertFile(projectDir, ".agent/zyron-reasoning.md");
+});
+
+withTempProject("cli", (projectDir) => {
+  const result = runCli(["--cli", "codex,claude", "--lang", "en"], projectDir);
+  assert.strictEqual(result.status, 0, result.stderr || result.stdout);
+
+  assertFile(projectDir, ".zyron/review.md");
+  assertFile(projectDir, "AGENTS.md");
+  assertFile(projectDir, "CLAUDE.md");
+  assert.ok(
+    !fs.existsSync(path.join(projectDir, ".cursor", "rules", "zyron-reasoning.mdc")),
+    "Did not expect Cursor adapter when only CLI targets were selected"
+  );
+
+  const agents = fs.readFileSync(path.join(projectDir, "AGENTS.md"), "utf8");
+  assert.match(agents, /Codex Instructions/);
+});
+
+withTempProject("target", (projectDir) => {
+  const result = runCli(["--target", "codex,cursor", "--lang", "en"], projectDir);
+  assert.strictEqual(result.status, 0, result.stderr || result.stdout);
+
+  assertFile(projectDir, "AGENTS.md");
+  assertFile(projectDir, ".cursor/rules/zyron-reasoning.mdc");
+  assert.ok(
+    !fs.existsSync(path.join(projectDir, "CLAUDE.md")),
+    "Did not expect Claude instructions when only codex,cursor were selected"
+  );
 });
 
 withTempProject("cursor", (projectDir) => {
@@ -66,7 +96,7 @@ withTempProject("cursor", (projectDir) => {
 withTempProject("noninteractive", (projectDir) => {
   const result = runCli(["--lang", "en"], projectDir);
   assert.notStrictEqual(result.status, 0);
-  assert.match(result.stderr, /Run with --all or --ide/);
+  assert.match(result.stderr, /Run with --all, --target <name>, --cli <name>, or --ide <name>/);
 });
 
 console.log("install tests passed");
